@@ -1,0 +1,396 @@
+/* Retro 80s Detail Page Styles */
+.detail-page {
+  min-height: 100vh;
+  background-color: #e0dfdc;
+  font-family: 'Arial', sans-serif;
+  color: #333;
+  padding: 2rem 0;
+}
+
+.detail-card {
+  background-color: #f5f3f0;
+  border: 2px solid #a1866f;
+  border-radius: 2px;
+  overflow: hidden;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Detail Header */
+.detail-header {
+  background-color: #d1c9bd;
+  padding: 1.5rem 2rem;
+  border-bottom: 2px solid #a1866f;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #333;
+  font-weight: bold;
+  transition: all 0.2s;
+  border: 1px solid #a1866f;
+  background-color: #f5f3f0;
+  padding: 0.4rem 0.8rem;
+  border-radius: 2px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.back-button:hover {
+  background-color: #e3d8c3;
+  color: #5a4630;
+  transform: translateX(-2px);
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  z-index: 10;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: #a1866f;
+}
+
+.loading-spinner svg {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Error State */
+.error-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #333;
+}
+
+.error-icon {
+  color: #900;
+  margin-bottom: 1.5rem;
+}
+
+.error-state h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 0 0 0.75rem 0;
+  color: #5a4630;
+}
+
+.error-state p {
+  margin: 0 0 1.5rem 0;
+  font-size: 1rem;
+}
+
+/* Persona Details */
+.persona-details {
+  padding: 2rem;
+}
+
+.persona-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #a1866f;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  background-color: #d1c9bd;
+  border: 2px solid #a1866f;
+  border-radius: 2px;
+  color: #5a4630;
+}
+
+.persona-info {
+  flex: 1;
+}
+
+.persona-info h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #5a4630;
+  margin: 0 0 0.75rem 0;
+}
+
+.persona-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.age-info {
+  color: #333;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* Details Grid */
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.detail-card {
+  background-color: #e3d8c3;
+  border: 1px solid #a1866f;
+  border-radius: 2px;
+  padding: 1.5rem;
+  transition: all 0.2s;
+}
+
+.detail-card:hover {
+  background-color: #d1c9bd;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #a1866f;
+}
+
+.detail-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: #f5f3f0;
+  border: 1px solid #a1866f;
+  border-radius: 2px;
+  color: #5a4630;
+}
+
+.detail-header h3 {
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: #5a4630;
+  margin: 0;
+}
+
+.detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+}
+
+.detail-label {
+  font-weight: bold;
+  color: #333;
+  font-size: 0.875rem;
+}
+
+.detail-value {
+  font-weight: bold;
+  color: #5a4630;
+  font-size: 1rem;
+}
+
+/* Badges */
+.badge {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #a1866f;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.badge-masculino {
+  background-color: #e3d8c3;
+  border-color: #a1866f;
+  color: #5a4630;
+}
+
+.badge-femenino {
+  background-color: #f8e5a3;
+  border-color: #d4a343;
+  color: #8b6c00;
+}
+
+.badge-otro {
+  background-color: #d9f0d9;
+  border-color: #7baf7b;
+  color: #356635;
+}
+
+/* Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #a1866f;
+  border-radius: 2px;
+  font-weight: bold;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: #a1866f;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #8b715a;
+}
+
+.btn-secondary {
+  background-color: #f5f3f0;
+  color: #5a4630;
+  border: 1px solid #a1866f;
+}
+
+.btn-secondary:hover {
+  background-color: #e3d8c3;
+}
+
+.btn-error {
+  background-color: #c0392b;
+  color: white;
+  border-color: #900;
+}
+
+.btn-error:hover {
+  background-color: #900;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #333;
+  padding: 0.5rem;
+  border-radius: 2px;
+  border: none;
+}
+
+.btn-ghost:hover {
+  background-color: #e3d8c3;
+  color: #5a4630;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .detail-page {
+    padding: 1rem 0;
+  }
+  
+  .detail-card {
+    margin: 0 1rem;
+  }
+  
+  .detail-header {
+    padding: 1rem 1.5rem;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  
+  .header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .persona-details {
+    padding: 1.5rem;
+  }
+  
+  .persona-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .persona-info h1 {
+    font-size: 1.5rem;
+  }
+  
+  .persona-meta {
+    justify-content: center;
+  }
+  
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .detail-card {
+    margin: 0 0.5rem;
+  }
+  
+  .detail-header {
+    padding: 1rem;
+  }
+  
+  .persona-details {
+    padding: 1rem;
+  }
+  
+  .avatar {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .persona-info h1 {
+    font-size: 1.25rem;
+  }
+  
+  .header-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .header-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+} 

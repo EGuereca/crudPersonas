@@ -1,0 +1,169 @@
+<div class="stats-page">
+  <div class="container">
+    <!-- Modern Header -->
+    <div class="stats-header">
+      <div class="header-content">
+        <div class="header-brand">
+          <div class="brand-text">
+            <h1>Estadísticas de Personas</h1>
+          </div>
+        </div>
+        <button class="btn btn-ghost back-button" (click)="goBack()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="15,18 9,12 15,6" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          Volver al Dashboard
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-overlay">
+      <div class="loading-content">
+        <div class="loading-spinner">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p>Cargando estadísticas...</p>
+      </div>
+    </div>
+
+    <!-- Stats Content -->
+    <div *ngIf="!isLoading" class="stats-content">
+      <!-- Summary Cards -->
+
+      <!-- Charts Section -->
+      <div class="charts-section">
+        <!-- Gender Distribution Chart -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Distribución por Género</h3>
+            <p>Proporción de hombres y mujeres en el sistema</p>
+          </div>
+          <div class="chart-content">
+            <div class="chart-bars">
+              <div class="bar-group">
+                <div class="bar-info">
+                  <span class="bar-label">Hombres</span>
+                  <span class="bar-percentage">{{ getPercentage(hombresVsMujeres.hombres, personas.length) }}%</span>
+                </div>
+                <div class="bar-container">
+                  <div class="bar bar-male" [style.width]="getBarWidth(hombresVsMujeres.hombres, personas.length)">
+                    <span class="bar-value">{{ hombresVsMujeres.hombres }}</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="bar-group">
+                <div class="bar-info">
+                  <span class="bar-label">Mujeres</span>
+                  <span class="bar-percentage">{{ getPercentage(hombresVsMujeres.mujeres, personas.length) }}%</span>
+                </div>
+                <div class="bar-container">
+                  <div class="bar bar-female" [style.width]="getBarWidth(hombresVsMujeres.mujeres, personas.length)">
+                    <span class="bar-value">{{ hombresVsMujeres.mujeres }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Age Distribution Chart -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Distribución por Edad</h3>
+            <p>Proporción de mayores y menores de edad</p>
+          </div>
+          <div class="chart-content">
+            <div class="chart-bars">
+              <div class="bar-group">
+                <div class="bar-info">
+                  <span class="bar-label">Mayores de Edad</span>
+                  <span class="bar-percentage">{{ getPercentage(mayoresVsMenores.mayores, personas.length) }}%</span>
+                </div>
+                <div class="bar-container">
+                  <div class="bar bar-adult" [style.width]="getBarWidth(mayoresVsMenores.mayores, personas.length)">
+                    <span class="bar-value">{{ mayoresVsMenores.mayores }}</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="bar-group">
+                <div class="bar-info">
+                  <span class="bar-label">Menores de Edad</span>
+                  <span class="bar-percentage">{{ getPercentage(mayoresVsMenores.menores, personas.length) }}%</span>
+                </div>
+                <div class="bar-container">
+                  <div class="bar bar-minor" [style.width]="getBarWidth(mayoresVsMenores.menores, personas.length)">
+                    <span class="bar-value">{{ mayoresVsMenores.menores }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Analysis Chart -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Análisis Detallado</h3>
+            <p>Distribución por género y edad combinados</p>
+          </div>
+          <div class="chart-content">
+            <div class="chart-bars">
+              <div class="bar-group">
+                <div class="bar-info">
+                  <span class="bar-label">Hombres Mayores</span>
+                  <span class="bar-percentage">{{ getPercentage(detallePorGenero.hombresMayores, personas.length) }}%</span>
+                </div>
+                <div class="bar-container">
+                  <div class="bar bar-male-adult" [style.width]="getBarWidth(detallePorGenero.hombresMayores, personas.length)">
+                    <span class="bar-value">{{ detallePorGenero.hombresMayores }}</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="bar-group">
+                <div class="bar-info">
+                  <span class="bar-label">Hombres Menores</span>
+                  <span class="bar-percentage">{{ getPercentage(detallePorGenero.hombresMenores, personas.length) }}%</span>
+                </div>
+                <div class="bar-container">
+                  <div class="bar bar-male-minor" [style.width]="getBarWidth(detallePorGenero.hombresMenores, personas.length)">
+                    <span class="bar-value">{{ detallePorGenero.hombresMenores }}</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="bar-group">
+                <div class="bar-info">
+                  <span class="bar-label">Mujeres Mayores</span>
+                  <span class="bar-percentage">{{ getPercentage(detallePorGenero.mujeresMayores, personas.length) }}%</span>
+                </div>
+                <div class="bar-container">
+                  <div class="bar bar-female-adult" [style.width]="getBarWidth(detallePorGenero.mujeresMayores, personas.length)">
+                    <span class="bar-value">{{ detallePorGenero.mujeresMayores }}</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="bar-group">
+                <div class="bar-info">
+                  <span class="bar-label">Mujeres Menores</span>
+                  <span class="bar-percentage">{{ getPercentage(detallePorGenero.mujeresMenores, personas.length) }}%</span>
+                </div>
+                <div class="bar-container">
+                  <div class="bar bar-female-minor" [style.width]="getBarWidth(detallePorGenero.mujeresMenores, personas.length)">
+                    <span class="bar-value">{{ detallePorGenero.mujeresMenores }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

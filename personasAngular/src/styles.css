@@ -1,0 +1,234 @@
+/* Retro 80s Design System */
+:root {
+  /* Retro Color Palette */
+  --primary-50: #f5f3f0;
+  --primary-100: #e3d8c3;
+  --primary-200: #d1c9bd;
+  --primary-300: #a1866f;
+  --primary-400: #8b715a;
+  --primary-500: #a1866f;
+  --primary-600: #8b715a;
+  --primary-700: #7b6650;
+  --primary-800: #6b5b48;
+  --primary-900: #5a4630;
+  
+  --secondary-50: #f5f3f0;
+  --secondary-100: #e3d8c3;
+  --secondary-200: #d1c9bd;
+  --secondary-300: #a1866f;
+  --secondary-400: #8b715a;
+  --secondary-500: #7b6650;
+  --secondary-600: #6b5b48;
+  --secondary-700: #5a4630;
+  --secondary-800: #4a3a28;
+  --secondary-900: #333;
+  
+  --success-50: #d9f0d9;
+  --success-100: #c5e8c5;
+  --success-200: #a8d8a8;
+  --success-300: #8bc88b;
+  --success-400: #7baf7b;
+  --success-500: #6b9f6b;
+  --success-600: #5b8f5b;
+  --success-700: #4b7f4b;
+  --success-800: #3b6f3b;
+  --success-900: #356635;
+  
+  --warning-50: #fef3c7;
+  --warning-100: #fce68a;
+  --warning-200: #f8e5a3;
+  --warning-300: #f4d976;
+  --warning-400: #e5c863;
+  --warning-500: #d4a343;
+  --warning-600: #c39433;
+  --warning-700: #b28523;
+  --warning-800: #a17613;
+  --warning-900: #8b6c00;
+  
+  --error-50: #f8d7da;
+  --error-100: #f2b2b8;
+  --error-200: #ec8d96;
+  --error-300: #e66874;
+  --error-400: #e04352;
+  --error-500: #c0392b;
+  --error-600: #a83225;
+  --error-700: #902b1f;
+  --error-800: #782419;
+  --error-900: #900;
+  
+  /* Semantic Colors */
+  --background: #e0dfdc;
+  --surface: #f5f3f0;
+  --surface-variant: #d1c9bd;
+  --on-background: #333;
+  --on-surface: #333;
+  --on-surface-variant: #5a4630;
+  
+  /* Retro Elevation (Minimal shadows for 80s flat design) */
+  --elevation-1: 1px 1px 0 rgba(0, 0, 0, 0.3);
+  --elevation-2: 2px 2px 0 rgba(0, 0, 0, 0.3);
+  --elevation-3: 3px 3px 0 rgba(0, 0, 0, 0.3);
+  --elevation-4: 4px 4px 0 rgba(0, 0, 0, 0.3);
+  
+  /* Typography */
+  --font-family: 'Arial', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  
+  /* Border Radius - Retro boxy style */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.2s ease;
+  --transition-slow: 0.2s ease;
+}
+
+/* Retro Dark Theme (Optional - maintains retro aesthetic) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #2d2520;
+    --surface: #3a342e;
+    --surface-variant: #4a433c;
+    --on-background: #e0dfdc;
+    --on-surface: #e0dfdc;
+    --on-surface-variant: #d1c9bd;
+  }
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--on-background);
+  background-color: var(--background);
+  font-weight: normal;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+h1 { font-size: var(--font-size-4xl); }
+h2 { font-size: var(--font-size-3xl); }
+h3 { font-size: var(--font-size-2xl); }
+h4 { font-size: var(--font-size-xl); }
+h5 { font-size: var(--font-size-lg); }
+h6 { font-size: var(--font-size-base); }
+
+p {
+  margin: 0 0 var(--space-4) 0;
+}
+
+/* Utility Classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+/* Retro-specific utility classes */
+.retro-card {
+  background-color: var(--surface);
+  border: 1px solid var(--primary-500);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.retro-button {
+  background-color: var(--surface);
+  border: 1px solid var(--primary-500);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-4);
+  font-weight: bold;
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.retro-button:hover {
+  background-color: var(--surface-variant);
+}
+
+.retro-button-primary {
+  background-color: var(--primary-500);
+  color: white;
+}
+
+.retro-button-primary:hover {
+  background-color: var(--primary-600);
+}
+
+.retro-input {
+  background-color: var(--surface);
+  border: 1px solid var(--primary-500);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  font-family: var(--font-family);
+  color: var(--on-surface);
+}
+
+.retro-input:focus {
+  outline: none;
+  border-color: var(--primary-700);
+  background-color: white;
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.font-light { font-weight: normal; }
+.font-normal { font-weight: normal; }
+.font-medium { font-weight: bold; }
+.font-semibold { font-weight: bold; }
+.font-bold { font-weight: bold; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--space-4);
+  }
+  
+  h1 { font-size: var(--font-size-3xl); }
+  h2 { font-size: var(--font-size-2xl); }
+  h3 { font-size: var(--font-size-xl); }
+}

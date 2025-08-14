@@ -1,0 +1,420 @@
+/* Retro 80s Stats Page Styles */
+.stats-page {
+  min-height: 100vh;
+  background-color: #e0dfdc;
+  font-family: 'Arial', sans-serif;
+  color: #333;
+  padding: 2rem 0;
+}
+
+/* Stats Header */
+.stats-header {
+  background-color: #d1c9bd;
+  border: 2px solid #a1866f;
+  border-radius: 2px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.header-content {
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background-color: #a1866f;
+  border: 2px solid #5a4630;
+  border-radius: 2px;
+  color: white;
+}
+
+.brand-text h1 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #5a4630;
+  margin: 0 0 0.5rem 0;
+}
+
+.brand-text p {
+  color: #333;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #333;
+  font-weight: bold;
+  transition: all 0.2s;
+  border: 1px solid #a1866f;
+  background-color: #f5f3f0;
+  padding: 0.4rem 0.8rem;
+  border-radius: 2px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.back-button:hover {
+  background-color: #e3d8c3;
+  color: #5a4630;
+  transform: translateX(-2px);
+}
+
+/* Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: #a1866f;
+}
+
+.loading-spinner svg {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Stats Content */
+.stats-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Summary Section */
+.summary-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.summary-card {
+  background-color: #f5f3f0;
+  border: 1px solid #a1866f;
+  border-radius: 2px;
+  padding: 1.5rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.summary-card:hover {
+  background-color: #e3d8c3;
+}
+
+.summary-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: #d1c9bd;
+  border: 1px solid #a1866f;
+  border-radius: 2px;
+  color: #5a4630;
+  flex-shrink: 0;
+}
+
+.summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.summary-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #5a4630;
+  line-height: 1;
+}
+
+.summary-label {
+  font-size: 0.875rem;
+  color: #333;
+  font-weight: bold;
+}
+
+/* Charts Section */
+.charts-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 1.5rem;
+}
+
+.chart-card {
+  background-color: #f5f3f0;
+  border: 1px solid #a1866f;
+  border-radius: 2px;
+  padding: 1.5rem;
+  transition: all 0.2s;
+}
+
+.chart-card:hover {
+  background-color: #e3d8c3;
+}
+
+.chart-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #a1866f;
+}
+
+.chart-header h3 {
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: #5a4630;
+  margin: 0 0 0.5rem 0;
+}
+
+.chart-header p {
+  color: #333;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.chart-content {
+  padding-top: 1rem;
+}
+
+.chart-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bar-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.bar-label {
+  font-weight: bold;
+  color: #5a4630;
+  font-size: 0.875rem;
+}
+
+.bar-percentage {
+  font-weight: bold;
+  color: #a1866f;
+  font-size: 0.875rem;
+}
+
+.bar-container {
+  width: 100%;
+  height: 32px;
+  background-color: #d1c9bd;
+  border: 1px solid #a1866f;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.bar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 0.75rem;
+  border-radius: 2px;
+  transition: all 0.2s;
+  position: relative;
+  min-width: 40px;
+}
+
+.bar-value {
+  color: white;
+  font-weight: bold;
+  font-size: 0.875rem;
+  z-index: 1;
+}
+
+/* Bar Colors */
+.bar-male {
+  background-color: #a1866f;
+}
+
+.bar-female {
+  background-color: #7b6650;
+}
+
+.bar-adult {
+  background-color: #8b715a;
+}
+
+.bar-minor {
+  background-color: #a1866f;
+}
+
+.bar-male-adult {
+  background-color: #a1866f;
+}
+
+.bar-male-minor {
+  background-color: #8b715a;
+}
+
+.bar-female-adult {
+  background-color: #7b6650;
+}
+
+.bar-female-minor {
+  background-color: #6b5b48;
+}
+
+/* Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #a1866f;
+  border-radius: 2px;
+  font-weight: bold;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #333;
+  padding: 0.5rem;
+  border-radius: 2px;
+  border: none;
+}
+
+.btn-ghost:hover {
+  background-color: #e3d8c3;
+  color: #5a4630;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-page {
+    padding: 1rem 0;
+  }
+  
+  .header-content {
+    padding: 1.5rem;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  
+  .header-brand {
+    width: 100%;
+  }
+  
+  .brand-text h1 {
+    font-size: 1.25rem;
+  }
+  
+  .summary-section {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  
+  .summary-card {
+    padding: 1rem;
+  }
+  
+  .summary-icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .summary-value {
+    font-size: 1.25rem;
+  }
+  
+  .chart-card {
+    padding: 1rem;
+  }
+  
+  .chart-header h3 {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-content {
+    padding: 1rem;
+  }
+  
+  .brand-icon {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .brand-text h1 {
+    font-size: 1.125rem;
+  }
+  
+  .summary-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .summary-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  
+  .bar-container {
+    height: 28px;
+  }
+  
+  .bar-value {
+    font-size: 0.75rem;
+  }
+} 

@@ -1,0 +1,158 @@
+/* Fondo general */
+body {
+  background-color: #e0dfdc;
+  font-family: 'Arial', sans-serif;
+  color: #333;
+  margin: 0;
+}
+
+/* Contenedor principal */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Tarjeta de login */
+.login-card {
+  background-color: #f5f3f0;
+  border: 2px solid #a1866f;
+  border-radius: 4px;
+  padding: 2rem;
+  width: 320px;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+}
+
+/* Encabezado */
+.login-header h1 {
+  color: #5a4630;
+  font-size: 1.2rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Inputs */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #5a4630;
+  font-weight: bold;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #a1866f;
+  border-radius: 2px;
+  padding: 0.4rem;
+}
+
+.input-icon {
+  margin-right: 0.4rem;
+  color: #7b6650;
+}
+
+.form-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #333;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.form-input.error {
+  border: 1px solid #c0392b;
+}
+
+/* Botón mostrar contraseña */
+.password-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #5a4630;
+  font-size: 0.9rem;
+}
+
+/* Checkbox */
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.checkbox-label {
+  margin-left: 0.4rem;
+  font-size: 0.85rem;
+  color: #5a4630;
+}
+
+/* Botón principal */
+.login-button {
+  background-color: #a1866f;
+  color: #fff;
+  border: none;
+  border-radius: 2px;
+  padding: 0.7rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.3s ease;
+}
+
+.login-button:hover {
+  background-color: #8b715a;
+}
+
+.login-button:disabled {
+  background-color: #bbb;
+  cursor: not-allowed;
+}
+
+/* Footer */
+.login-footer {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: #5a4630;
+}
+
+.login-footer a {
+  color: #5a4630;
+  text-decoration: underline;
+}
+
+/* Alertas */
+.alert {
+  display: flex;
+  align-items: center;
+  background-color: #f5cccc;
+  color: #a94442;
+  padding: 0.5rem;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+
+.alert-icon {
+  margin-right: 0.5rem;
+}
+
+.alert-close {
+  background: none;
+  border: none;
+  color: #a94442;
+  margin-left: auto;
+  cursor: pointer;
+}
+
+/* Loading */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+}

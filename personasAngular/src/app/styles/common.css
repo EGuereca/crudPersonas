@@ -1,0 +1,76 @@
+/* Estilos estándar para botón volver - reutilizables en todas las vistas */
+.btn-back, .btn-back-dashboard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.btn-back:hover, .btn-back-dashboard:hover {
+  background: linear-gradient(135deg, #5a67d8, #6b21a8);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.18);
+}
+
+.btn-back svg, .btn-back-dashboard svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Header estándar para todas las vistas */
+.audit-header, .stats-header, .create-header, .edit-header, .detail-header {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header-left h1 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.header-left p {
+  margin: 0;
+  color: #666;
+  font-size: 16px;
+}
+
+.header-right {
+  display: flex;
+  gap: 15px;
+}
+
+/* Responsive para headers */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .header-left h1 {
+    font-size: 24px;
+  }
+  
+  .header-left p {
+    font-size: 14px;
+  }
+} 
